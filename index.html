@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zole Game Lobby</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f7c7c',
+                        secondary: '#d4a574'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+
+        .custom-checkbox {
+            appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #4f7c7c;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .custom-checkbox:checked {
+            background: #4f7c7c;
+        }
+
+        .custom-checkbox:checked::after {
+            content: '✓';
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .custom-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 to-slate-200 min-h-screen">
+    <div class="w-full max-w-[1080px] mx-auto bg-white shadow-2xl" style="height: 700px; overflow: hidden;">
+        <!-- Header -->
+        <div class="bg-primary text-white px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-user-fill text-white text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-1 -right-1 bg-orange-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">3</div>
+                </div>
+                <div>
+                    <div class="text-lg font-semibold">Margaret Thompson</div>
+                    <div class="flex items-center gap-3 text-sm">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-medal-fill text-secondary"></i>
+                        </div>
+                        <span>2,847</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <div class="text-sm opacity-90">Currently Online: 184 players, 39 rooms</div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="font-['Pacifico'] text-2xl text-secondary">Zole</div>
+                <div class="flex gap-2">
+                    <button class="w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded !rounded-button whitespace-nowrap">
+                        <i class="ri-fullscreen-line"></i>
+                    </button>
+                    <button class="w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded !rounded-button whitespace-nowrap">
+                        <i class="ri-settings-3-line"></i>
+                    </button>
+                    <button class="w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded !rounded-button whitespace-nowrap">
+                        <i class="ri-logout-box-line"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="bg-slate-50 px-6 py-3 border-b">
+            <div class="flex gap-2">
+                <button class="bg-primary text-white px-6 py-2 rounded !rounded-button font-medium whitespace-nowrap">ROOMS</button>
+                <button class="bg-slate-200 text-slate-700 px-6 py-2 rounded !rounded-button font-medium hover:bg-slate-300 whitespace-nowrap">TOP</button>
+                <button class="bg-slate-200 text-slate-700 px-6 py-2 rounded !rounded-button font-medium hover:bg-slate-300 whitespace-nowrap">POWER RANKINGS</button>
+                <button class="bg-slate-200 text-slate-700 px-6 py-2 rounded !rounded-button font-medium hover:bg-slate-300 whitespace-nowrap">MY INFO</button>
+                <button class="bg-slate-200 text-slate-700 px-6 py-2 rounded !rounded-button font-medium hover:bg-slate-300 whitespace-nowrap">TOURNAMENTS</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex h-full">
+            <!-- Left Sidebar -->
+            <div class="w-80 bg-slate-50 border-r p-4 space-y-4">
+                <!-- New Room Panel -->
+                <div class="bg-secondary/20 border border-secondary/30 rounded-lg p-4">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-add-circle-fill text-secondary"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800">NEW ROOM</h3>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Game Type</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="custom-checkbox" checked>
+                                    <span class="text-sm">With pules</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="custom-checkbox">
+                                    <span class="text-sm">Pro</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="custom-checkbox" checked>
+                                    <span class="text-sm">Private</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="custom-checkbox" checked>
+                                    <span class="text-sm">4 player table</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Speed</label>
+                                <select class="w-full p-2 border border-slate-300 rounded text-sm custom-select">
+                                    <option>Fast (15s)</option>
+                                    <option>Normal (30s)</option>
+                                    <option>Slow (60s)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Bet</label>
+                                <select class="w-full p-2 border border-slate-300 rounded text-sm custom-select">
+                                    <option>1:10</option>
+                                    <option>1:20</option>
+                                    <option>1:50</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Games minimum</label>
+                            <select class="w-full p-2 border border-slate-300 rounded text-sm custom-select">
+                                <option>1</option>
+                                <option>3</option>
+                                <option>5</option>
+                                <option>10</option>
+                            </select>
+                        </div>
+
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" class="custom-checkbox" checked>
+                            <span class="text-sm">Allow to join other rooms</span>
+                        </label>
+
+                        <button class="w-full bg-red-600 text-white py-3 rounded !rounded-button font-medium hover:bg-red-700 whitespace-nowrap">CREATE A ROOM</button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="space-y-2">
+                    <button class="w-full bg-orange-500 text-white py-3 rounded !rounded-button font-medium hover:bg-orange-600 flex items-center justify-center gap-2 whitespace-nowrap">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-gift-fill"></i>
+                        </div>
+                        LUCKY WHEEL
+                    </button>
+                    <button class="w-full bg-red-500 text-white py-3 rounded !rounded-button font-medium hover:bg-red-600 flex items-center justify-center gap-2 whitespace-nowrap">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-shopping-cart-fill"></i>
+                        </div>
+                        ZOLE SHOP
+                    </button>
+                </div>
+            </div>
+
+            <!-- Room List -->
+            <div class="flex-1 p-4">
+                <!-- Filters -->
+                <div class="flex gap-4 mb-4">
+                    <div class="flex items-center gap-2">
+                        <label class="text-sm font-medium text-slate-700">Game type</label>
+                        <select class="p-2 border border-slate-300 rounded text-sm custom-select">
+                            <option>All</option>
+                            <option>With pules</option>
+                            <option>Pro</option>
+                            <option>4 player</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-sm font-medium text-slate-700">Bet</label>
+                        <select class="p-2 border border-slate-300 rounded text-sm custom-select">
+                            <option>All</option>
+                            <option>1:10</option>
+                            <option>1:20</option>
+                            <option>1:50</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Room Table -->
+                <div class="bg-white rounded-lg border overflow-hidden">
+                    <div class="grid grid-cols-4 bg-slate-100 p-3 font-medium text-slate-700 text-sm">
+                        <div>Host</div>
+                        <div>Players</div>
+                        <div>Status</div>
+                        <div class="text-center">Action</div>
+                    </div>
+
+                    <div class="divide-y">
+                        <div class="grid grid-cols-4 p-3 items-center hover:bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold">G</div>
+                                <span class="text-sm font-medium">George Miller</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white text-xs font-bold">J</div>
+                                <span class="text-sm">Jennifer Davis</span>
+                            </div>
+                            <div class="text-sm text-slate-600">Waiting</div>
+                            <div class="text-center">
+                                <button class="bg-primary text-white px-4 py-2 rounded !rounded-button text-sm hover:bg-primary/90 whitespace-nowrap">ENTER</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 p-3 items-center hover:bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs font-bold">R</div>
+                                <span class="text-sm font-medium">Robert Johnson</span>
+                            </div>
+                            <div class="text-sm text-slate-600">Waiting</div>
+                            <div class="text-sm text-slate-600">Waiting</div>
+                            <div class="text-center">
+                                <button class="bg-primary text-white px-4 py-2 rounded !rounded-button text-sm hover:bg-primary/90 whitespace-nowrap">ENTER</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 p-3 items-center hover:bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">S</div>
+                                <span class="text-sm font-medium">Susan Wilson</span>
+                            </div>
+                            <div class="text-sm text-slate-600">Waiting</div>
+                            <div class="text-sm text-slate-600">Waiting</div>
+                            <div class="text-center">
+                                <button class="bg-primary text-white px-4 py-2 rounded !rounded-button text-sm hover:bg-primary/90 whitespace-nowrap">ENTER</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 p-3 items-center hover:bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center text-white text-xs font-bold">M</div>
+                                <span class="text-sm font-medium">Michael Brown</span>
+                            </div>
+                            <div class="text-sm text-slate-600">Waiting</div>
+                            <div class="text-sm text-slate-600">Waiting</div>
+                            <div class="text-center">
+                                <button class="bg-primary text-white px-4 py-2 rounded !rounded-button text-sm hover:bg-primary/90 whitespace-nowrap">ENTER</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="mt-4 text-xs text-slate-600">
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-1">
+                            <div class="w-4 h-4 flex items-center justify-center">
+                                <i class="ri-lightning-fill text-orange-500"></i>
+                            </div>
+                            <span>Fast</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <div class="w-4 h-4 flex items-center justify-center">
+                                <i class="ri-vip-crown-fill text-yellow-500"></i>
+                            </div>
+                            <span>Pro</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <div class="w-4 h-4 flex items-center justify-center">
+                                <i class="ri-group-fill text-blue-500"></i>
+                            </div>
+                            <span>4 player table</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-slate-100 px-6 py-3 border-t flex items-center justify-between text-xs text-slate-600">
+            <div class="flex items-center gap-4">
+                <button class="flex items-center gap-1 hover:text-slate-800">
+                    <div class="w-4 h-4 flex items-center justify-center">
+                        <i class="ri-question-line"></i>
+                    </div>
+                    <span>Support</span>
+                </button>
+                <button class="flex items-center gap-1 hover:text-slate-800">
+                    <div class="w-4 h-4 flex items-center justify-center">
+                        <i class="ri-guide-line"></i>
+                    </div>
+                    <span>Guide</span>
+                </button>
+                <button class="flex items-center gap-1 hover:text-slate-800">
+                    <div class="w-4 h-4 flex items-center justify-center">
+                        <i class="ri-history-line"></i>
+                    </div>
+                    <span>Money History</span>
+                </button>
+                <button class="flex items-center gap-1 hover:text-slate-800">
+                    <div class="w-4 h-4 flex items-center justify-center">
+                        <i class="ri-trophy-line"></i>
+                    </div>
+                    <span>Points History</span>
+                </button>
+            </div>
+            <div class="text-slate-500">13.09.2025 22:45:17</div>
+        </div>
+    </div>
+
+    <script id="checkbox-functionality">
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('.custom-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    console.log(`Checkbox ${this.nextElementSibling.textContent} is ${this.checked ? 'checked' : 'unchecked'}`);
+                });
+            });
+        });
+    </script>
+
+    <script id="navigation-functionality">
+        document.addEventListener('DOMContentLoaded', function() {
+            const navButtons = document.querySelectorAll('.bg-slate-200, .bg-primary');
+            navButtons.forEach(button => {
+                if (button.textContent.includes('ROOMS') || button.textContent.includes('TOP') || button.textContent.includes('POWER') || button.textContent.includes('MY INFO') || button.textContent.includes('TOURNAMENTS')) {
+                    button.addEventListener('click', function() {
+                        navButtons.forEach(btn => {
+                            if (btn.textContent.includes('ROOMS') || btn.textContent.includes('TOP') || btn.textContent.includes('POWER') || btn.textContent.includes('MY INFO') || btn.textContent.includes('TOURNAMENTS')) {
+                                btn.className = btn.className.replace('bg-primary text-white', 'bg-slate-200 text-slate-700');
+                            }
+                        });
+                        this.className = this.className.replace('bg-slate-200 text-slate-700', 'bg-primary text-white');
+                    });
+                }
+            });
+        });
+    </script>
+
+    <script id="room-actions">
+        document.addEventListener('DOMContentLoaded', function() {
+            const enterButtons = document.querySelectorAll('button:contains("ENTER")');
+            const createRoomButton = document.querySelector('button:contains("CREATE A ROOM")');
+
+            document.querySelectorAll('button').forEach(button => {
+                if (button.textContent.includes('ENTER')) {
+                    button.addEventListener('click', function() {
+                        console.log('Entering room...');
+                    });
+                }
+                if (button.textContent.includes('CREATE A ROOM')) {
+                    button.addEventListener('click', function() {
+                        console.log('Creating new room...');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
